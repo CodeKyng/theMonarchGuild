@@ -87,8 +87,7 @@ function minimalProfile(id: string, displayName: string): PublicMemberProfile {
 }
 
 export default function MemberMessages() {
-  const { user, role } = useAuth();
-  const basePath = role ? `/${role}` : "/member";
+  const { user } = useAuth();
 
   const [conversations, setConversations] = useState<MemberConversation[]>([]);
   const [contacts, setContacts] = useState<MemberContact[]>([]);
