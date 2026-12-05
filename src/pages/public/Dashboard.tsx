@@ -4,16 +4,18 @@ import EventCard from "@/components/event-card";
 import HeroSection from "@/components/layout/HeroSection";
 import ScrollToTop from "@/components/ScrollToTop";
 import { buttonVariants } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import Bento1 from "@/components/watermelon/bento-01";
 import { MinimalCarousel } from "@/components/minimal-carousel";
 import { Faq1 } from "@/components/ui/faq-1";
+import StatsSection from "@/components/landing/stats-section";
+import FeaturesSection from "@/components/landing/features-section";
+import HowItWorksSection from "@/components/landing/how-it-works-section";
+import RanksSection from "@/components/landing/ranks-section";
+import TestimonialsSection from "@/components/landing/testimonials-section";
+import MarqueeSection from "@/components/landing/marquee-section";
+import OpportunitiesSection from "@/components/landing/opportunities-section";
+import CtaSection from "@/components/landing/cta-section";
+import SiteFooter from "@/components/landing/site-footer";
 
 function Dashboard() {
   return (
@@ -21,6 +23,8 @@ function Dashboard() {
       <HeroSection />
 
       <main>
+        <MarqueeSection />
+
         <section
           id="guild"
           className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-16 sm:px-6 sm:py-20 md:grid-cols-[1fr_auto] md:items-end lg:px-8 lg:py-24"
@@ -47,6 +51,10 @@ function Dashboard() {
             Join the guild <ArrowRight className="size-4" />
           </Link>
         </section>
+
+        <StatsSection />
+
+        <FeaturesSection />
 
         <section
           id="events"
@@ -75,41 +83,25 @@ function Dashboard() {
           </div>
         </section>
 
+        <HowItWorksSection />
+
         <Bento1 />
+
+        <RanksSection />
+
         <MinimalCarousel />
+
+        <OpportunitiesSection />
+
+        <TestimonialsSection />
+
         <Faq1 />
 
-        <section className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <Card className="border-amber-200/15 bg-gradient-to-br from-amber-400/10 to-white/[0.03] text-white shadow-none">
-            <CardHeader className="p-5 sm:p-8">
-              <CardTitle className="text-xl sm:text-2xl">
-                Your next Web3 connection could change everything.
-              </CardTitle>
-              <CardDescription className="max-w-2xl text-sm leading-6 text-white/60 sm:text-base">
-                Join the Monarch Guild to meet fellow builders, share your
-                skills, and grow alongside the community.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="px-5 pb-5 sm:px-8 sm:pb-8">
-              <Link
-                to="/signup"
-                className={buttonVariants({
-                  className:
-                    "w-full bg-amber-400 text-black hover:bg-amber-300 sm:w-auto",
-                })}
-              >
-                Join the community <ArrowRight className="size-4" />
-              </Link>
-            </CardContent>
-          </Card>
-        </section>
+        <CtaSection />
       </main>
 
-      <footer className="border-t border-white/10 px-4 py-6 text-center text-xs text-white/40 sm:px-6">
-        © 2026 The Monarch Guild. Connect. Contribute. Grow.
-      </footer>
+      <SiteFooter />
 
-      {/* Fixed position — stays in place while the page scrolls */}
       <ScrollToTop />
     </div>
   );
