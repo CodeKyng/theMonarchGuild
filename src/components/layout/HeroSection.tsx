@@ -1,7 +1,9 @@
-import heroBg from "@/assets/hero.mp4"
 import { buttonVariants } from "../ui/button"
 import Header from "./Header"
 import { Link } from "react-router-dom"
+
+const HERO_VIDEO_URL =
+  "https://res.cloudinary.com/crvleqfw/video/upload/v1796439148/TheMonarchGuildHetro.mp4"
 
 function HeroSection() {
   return (
@@ -14,7 +16,7 @@ function HeroSection() {
         aria-hidden="true"
         className="absolute inset-0 -z-20 size-full object-cover"
       >
-        <source src={heroBg} type="video/mp4" />
+        <source src={HERO_VIDEO_URL} type="video/mp4" />
       </video>
       <div
         aria-hidden="true"
