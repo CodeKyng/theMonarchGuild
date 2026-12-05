@@ -1,6 +1,5 @@
 import { ArrowRight, UsersRound } from "lucide-react";
 import { Link } from "react-router-dom";
-import EventCard from "@/components/event-card";
 import HeroSection from "@/components/layout/HeroSection";
 import ScrollToTop from "@/components/ScrollToTop";
 import { buttonVariants } from "@/components/ui/button";
@@ -16,6 +15,7 @@ import MarqueeSection from "@/components/landing/marquee-section";
 import OpportunitiesSection from "@/components/landing/opportunities-section";
 import CtaSection from "@/components/landing/cta-section";
 import SiteFooter from "@/components/landing/site-footer";
+import EventsSection from "@/components/landing/events-section";
 
 function Dashboard() {
   return (
@@ -56,32 +56,7 @@ function Dashboard() {
 
         <FeaturesSection />
 
-        <section
-          id="events"
-          aria-labelledby="events-heading"
-          className="border-y border-white/10 bg-white/[0.025]"
-        >
-          <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-            <div className="mb-8 flex flex-col gap-3 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="mb-2 text-xs font-semibold uppercase tracking-[0.24em] text-amber-300 sm:text-sm">
-                  Learn, connect, move forward
-                </p>
-                <h2
-                  id="events-heading"
-                  className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl"
-                >
-                  Guild events and meetups
-                </h2>
-              </div>
-              <p className="max-w-lg text-sm leading-6 text-white/55 sm:text-right">
-                Find the dates, locations, and details for events shared by the
-                guild. New events appear here when they are announced.
-              </p>
-            </div>
-            <EventCard />
-          </div>
-        </section>
+        <EventsSection />
 
         <HowItWorksSection />
 
