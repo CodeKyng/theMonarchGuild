@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Button } from "../ui/button";
+import LazyImage from "@/components/LazyImage";
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -18,9 +19,10 @@ function Header() {
           onClick={closeMenu}
           className="flex min-w-0 items-center gap-2.5"
         >
-          <img
+          <LazyImage
             src="/theMonarchGuildLogo.png"
             alt=""
+            eager
             className="size-9 shrink-0 rounded-full sm:size-10"
           />
           <span className="truncate font-heading text-base font-extrabold tracking-tight sm:text-xl">

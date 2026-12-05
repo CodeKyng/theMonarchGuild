@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, Copy, ExternalLink } from "lucide-react";
+import LazyImage from "@/components/LazyImage";
 
 export interface CarouselCard {
   id: string;
@@ -100,7 +101,7 @@ export const MinimalCarousel = ({
           <div className="relative min-h-[390px] overflow-hidden rounded-[28px] bg-[#171717] sm:min-h-[500px] sm:rounded-[36px]">
             <AnimatePresence mode="wait">
               <motion.div key={activeCard.id} initial={{ opacity: 0, scale: 1.025 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }} className="absolute inset-0">
-                <img src={activeCard.image} alt={activeCard.imageAlt} className="h-full w-full object-cover" />
+                <LazyImage src={activeCard.image} alt={activeCard.imageAlt} className="h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/10" />
                 <div className="absolute inset-x-0 bottom-0 flex flex-col gap-6 p-6 sm:flex-row sm:items-end sm:justify-between sm:p-10">
                   <div className="max-w-xl">
@@ -120,7 +121,7 @@ export const MinimalCarousel = ({
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-1">
             {cards.map((card, index) => (
               <button key={card.id} type="button" onClick={() => goTo(index)} aria-current={index === activeIndex ? "true" : undefined} className={`group relative min-h-36 overflow-hidden rounded-2xl text-left sm:min-h-40 lg:min-h-0 lg:flex-1 ${index === activeIndex ? "ring-2 ring-amber-300 ring-offset-2 ring-offset-[#090b10]" : "opacity-70 transition hover:opacity-100"}`}>
-                <img src={card.image} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                <LazyImage src={card.image} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                 <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
                 <span className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
                   <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-amber-200">{card.value}</span>

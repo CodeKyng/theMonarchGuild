@@ -1,6 +1,7 @@
 import { buttonVariants } from "../ui/button"
 import Header from "./Header"
 import { Link } from "react-router-dom"
+import LazyVideo from "@/components/LazyVideo"
 
 const HERO_VIDEO_URL =
   "https://res.cloudinary.com/crvleqfw/video/upload/v1796439148/TheMonarchGuildHetro.mp4"
@@ -8,16 +9,17 @@ const HERO_VIDEO_URL =
 function HeroSection() {
   return (
     <section className="relative isolate flex min-h-[min(760px,100svh)] w-full flex-col overflow-hidden bg-[#090b10]">
-      <video
+      <LazyVideo
+        src={HERO_VIDEO_URL}
+        type="video/mp4"
         autoPlay
         loop
         muted
         playsInline
         aria-hidden="true"
+        rootMargin="400px"
         className="absolute inset-0 -z-20 size-full object-cover"
-      >
-        <source src={HERO_VIDEO_URL} type="video/mp4" />
-      </video>
+      />
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-gradient-to-r from-black/75 via-black/45 to-black/15"
